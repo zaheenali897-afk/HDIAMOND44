@@ -397,3 +397,17 @@ if os.getenv("LOG_DIR") and not IS_VERCEL:
 
 # Tests never touch media/ or the media bucket (see config/test_runner.py).
 TEST_RUNNER = "config.test_runner.SafeTestRunner"
+
+import os
+
+INSTALLED_APPS += ["cloudinary_storage", "cloudinary"]
+
+if os.environ.get("CLOUDINARY_URL"):
+    STORAGES = {
+        "default": {
+            "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
+        },
+        "staticfiles": {
+            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+        },
+    }

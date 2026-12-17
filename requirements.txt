@@ -26,3 +26,6 @@ psycopg[binary]==3.3.9
 # Permanent media storage for uploaded images: any S3-compatible bucket (Cloudflare R2, AWS S3, Backblaze B2 ...)
 django-storages[s3]==1.14.6
 boto3==1.44.21
+
+cloudinary
+django-cloudinary-storage
